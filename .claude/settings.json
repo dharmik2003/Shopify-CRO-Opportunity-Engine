@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm view *)",
+      "Bash(npm install *)",
+      "Bash(node -p \"require\\('next/package.json'\\).version\")",
+      "Bash(xargs grep -l \"parse\")",
+      "Bash(npx vitest *)"
+    ]
+  }
+}
