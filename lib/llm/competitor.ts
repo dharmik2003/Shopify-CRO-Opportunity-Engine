@@ -1,5 +1,3 @@
-// Compares the primary store against a competitor using both evidence digests.
-
 import type {
   CompetitorComparison,
   SignalSet,

@@ -1,16 +1,12 @@
-// ICE-style prioritization. The model rates impact/confidence/effort 1-5; the
-// final ranking is computed here so it stays reproducible.
-
 import type { Opportunity, PriorityBand, RawOpportunity } from "../types";
 
 export function clampRating(n: number): number {
-  if (!Number.isFinite(n)) return 3; // neutral default if the model omits it
+  if (!Number.isFinite(n)) return 3;
   return Math.min(5, Math.max(1, Math.round(n)));
 }
 
-const MAX_RAW = (5 * 5) / 1; // max impact*confidence over min effort
+const MAX_RAW = (5 * 5) / 1;
 
-// (impact * confidence) / effort, normalized to 0-100.
 export function priorityScore(
   impact: number,
   confidence: number,
@@ -44,14 +40,11 @@ export function scoreOpportunity(raw: RawOpportunity): Opportunity {
   };
 }
 
-// Highest priority first; ties break toward higher impact, then lower effort.
 export function rankOpportunities(raws: RawOpportunity[]): Opportunity[] {
   return raws
     .map(scoreOpportunity)
     .sort(
       (a, b) =>
-        b.priority - a.priority ||
-        b.impact - a.impact ||
-        a.effort - b.effort,
+        b.priority - a.priority || b.impact - a.impact || a.effort - b.effort,
     );
 }

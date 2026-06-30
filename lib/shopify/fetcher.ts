@@ -34,9 +34,6 @@ async function fetchOnce(url: string, timeoutMs: number): Promise<FetchResult> {
   }
 }
 
-// Fetch with one retry on a 5xx or network error. HTTP status codes are never
-// thrown - callers check `ok`/`status`. Only a hard failure (DNS, timeout)
-// after the retry throws.
 export async function fetchText(
   url: string,
   { timeoutMs = DEFAULT_TIMEOUT_MS, retries = 1 } = {},
@@ -58,7 +55,6 @@ export async function fetchText(
   );
 }
 
-// Fetch and parse JSON. Returns null data on any HTTP or parse failure.
 export async function fetchJson<T>(
   url: string,
   opts?: { timeoutMs?: number; retries?: number },

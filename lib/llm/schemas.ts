@@ -1,6 +1,3 @@
-// Zod schemas for chat.parse. area is a string (normalized in code) so a stray
-// value can't fail the whole response.
-
 import { z } from "zod";
 
 const ratingHint = (what: string, fiveMeans: string) =>

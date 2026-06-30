@@ -1,7 +1,3 @@
-// Quantitative signals derived from a store's catalog and pages. The model has
-// to cite these, and they're pure functions of StoreEvidence so they're easy to
-// unit-test.
-
 import type {
   CroArea,
   Signal,
@@ -28,7 +24,6 @@ function anyOf(html: string, terms: string[]): boolean {
   return terms.some((t) => html.includes(t));
 }
 
-// Severity from a "bad" percentage: higher is worse.
 function sevFromBadPct(p: number, warnAt = 30, critAt = 60): SignalSeverity {
   if (p >= critAt) return "critical";
   if (p >= warnAt) return "warn";
@@ -91,7 +86,6 @@ function catalogSignals(e: StoreEvidence): Signal[] {
   );
   if (n === 0) return out;
 
-  // Short / missing descriptions (< 200 chars of real text).
   const shortDesc = products.filter(
     (p) => stripHtml(p.body_html).length < 200,
   );
@@ -108,7 +102,6 @@ function catalogSignals(e: StoreEvidence): Signal[] {
     ),
   );
 
-  // Single-image products.
   const fewImages = products.filter((p) => p.images.length < 2);
   const fewImgPct = pct(fewImages.length, n);
   const avgImages =
@@ -127,7 +120,6 @@ function catalogSignals(e: StoreEvidence): Signal[] {
     ),
   );
 
-  // Out-of-stock products.
   const oos = products.filter(isFullyOutOfStock);
   const oosPct = pct(oos.length, n);
   out.push(
@@ -142,7 +134,6 @@ function catalogSignals(e: StoreEvidence): Signal[] {
     ),
   );
 
-  // Untagged products (hurt filtering/merchandising automation).
   const untagged = products.filter((p) => p.tags.length === 0);
   const untaggedPct = pct(untagged.length, n);
   out.push(
@@ -157,7 +148,6 @@ function catalogSignals(e: StoreEvidence): Signal[] {
     ),
   );
 
-  // Discount usage: context for urgency and margin.
   const onSale = products.filter(isOnSale);
   const salePct = pct(onSale.length, n);
   out.push(
@@ -178,7 +168,6 @@ function catalogSignals(e: StoreEvidence): Signal[] {
     ),
   );
 
-  // Duplicate titles (often broken variant setup or scraped catalogs).
   const titleCounts = new Map<string, number>();
   for (const p of products) {
     const key = p.title.trim().toLowerCase();
@@ -220,7 +209,6 @@ function collectionsSignals(e: StoreEvidence): Signal[] {
   );
   if (n === 0) return out;
 
-  // Thin collections (where products_count is exposed).
   const withCount = cols.filter((c) => typeof c.products_count === "number");
   if (withCount.length > 0) {
     const thin = withCount.filter((c) => (c.products_count ?? 0) < 4);
@@ -238,7 +226,6 @@ function collectionsSignals(e: StoreEvidence): Signal[] {
     );
   }
 
-  // Catalog-to-collection ratio: browsing depth.
   if (e.products.length > 0) {
     const ratio = e.products.length / n;
     out.push(
@@ -337,7 +324,6 @@ function pdpSignals(e: StoreEvidence): Signal[] {
     );
   }
 
-  // Variant richness is catalog-derived but expressed at the PDP level.
   if (e.products.length > 0) {
     const avgVariants =
       e.products.reduce((s, p) => s + p.variants.length, 0) /
@@ -521,7 +507,6 @@ function merchandisingSignals(e: StoreEvidence): Signal[] {
     );
   }
 
-  // Catalog freshness from created_at timestamps.
   if (e.products.length > 0) {
     const now = Date.now();
     const ninetyDays = 90 * 24 * 60 * 60 * 1000;

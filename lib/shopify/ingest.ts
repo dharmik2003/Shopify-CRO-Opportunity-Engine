@@ -7,9 +7,9 @@ import type {
   StoreEvidence,
 } from "../types";
 
-const PAGE_LIMIT = 250; // Shopify's max page size for products.json
-const MAX_PAGES = 2; // sample ~500 products at most to keep things fast
-const HTML_CAP = 150_000; // chars of HTML we keep per page
+const PAGE_LIMIT = 250;
+const MAX_PAGES = 2;
+const HTML_CAP = 150_000;
 
 interface RawProductsResponse {
   products?: unknown[];
@@ -89,7 +89,7 @@ async function fetchProductSample(baseUrl: string): Promise<{
       productsJsonReachable = true;
       const batch = data.products.map(normalizeProduct);
       products.push(...batch);
-      if (batch.length < PAGE_LIMIT) break; // last page
+      if (batch.length < PAGE_LIMIT) break;
       if (page === MAX_PAGES) hitCap = true;
     } else {
       break;
@@ -104,7 +104,6 @@ export async function ingestStore(inputUrl: string): Promise<StoreEvidence> {
   const host = new URL(baseUrl).host;
   const notes: string[] = [];
 
-  // Homepage first - we need it for Shopify detection and the store name.
   const homepage = await probe(baseUrl);
 
   const { products, productsJsonReachable, hitCap } =

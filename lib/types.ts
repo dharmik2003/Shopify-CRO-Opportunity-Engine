@@ -21,8 +21,6 @@ export const CRO_AREA_LABELS: Record<CroArea, string> = {
   merchandising: "Merchandising",
 };
 
-// Shopify storefront shapes (only the fields we use).
-
 export interface ShopifyImage {
   src: string;
 }
@@ -30,7 +28,7 @@ export interface ShopifyImage {
 export interface ShopifyVariant {
   id: number;
   title: string;
-  price: string; // Shopify returns money as a string
+  price: string;
   compare_at_price: string | null;
   available: boolean;
   sku: string | null;
@@ -62,7 +60,7 @@ export interface PageProbe {
   url: string;
   ok: boolean;
   status: number;
-  html: string; // lowercased and truncated
+  html: string;
 }
 
 export interface StoreEvidence {
@@ -71,7 +69,7 @@ export interface StoreEvidence {
   storeName: string;
   isShopify: boolean;
   productSampleSize: number;
-  productTotalKnown: number | null; // null when we only sampled the catalog
+  productTotalKnown: number | null;
   products: ShopifyProduct[];
   collections: ShopifyCollection[];
   homepage: PageProbe | null;
@@ -87,10 +85,10 @@ export interface Signal {
   id: string;
   area: CroArea;
   label: string;
-  value: string; // headline value, e.g. "62%" or "12 of 48"
+  value: string;
   detail: string;
   severity: SignalSeverity;
-  sampleHandles?: string[]; // example products this was derived from
+  sampleHandles?: string[];
 }
 
 export interface SignalSet {
@@ -102,21 +100,20 @@ export interface SignalSet {
 
 export type PriorityBand = "high" | "medium" | "low";
 
-// What the model returns, before we attach the priority score.
 export interface RawOpportunity {
   area: CroArea;
   title: string;
   problem: string;
   recommendation: string;
   evidence: string;
-  impact: number; // 1-5
-  confidence: number; // 1-5
-  effort: number; // 1-5
+  impact: number;
+  confidence: number;
+  effort: number;
   rationale: string;
 }
 
 export interface Opportunity extends RawOpportunity {
-  priority: number; // 0-100
+  priority: number;
   priorityBand: PriorityBand;
 }
 

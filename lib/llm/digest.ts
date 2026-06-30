@@ -1,5 +1,3 @@
-// Builds the compact text digest we feed the model as grounding context.
-
 import { CRO_AREAS, CRO_AREA_LABELS } from "../types";
 import type { SignalSet, StoreEvidence } from "../types";
 

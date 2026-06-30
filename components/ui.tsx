@@ -1,5 +1,3 @@
-// Small presentational atoms shared across the report UI.
-
 import type { PriorityBand, SignalSeverity } from "@/lib/types";
 
 const BAND_STYLES: Record<PriorityBand, string> = {

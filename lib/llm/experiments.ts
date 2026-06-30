@@ -1,5 +1,3 @@
-// Generate structured A/B experiment briefs for the top-ranked opportunities.
-
 import type { ExperimentBrief, Opportunity } from "../types";
 import { generateStructured } from "./client";
 import { ExperimentBriefsSchema } from "./schemas";

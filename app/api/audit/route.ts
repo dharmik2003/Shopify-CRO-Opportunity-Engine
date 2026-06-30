@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { runAudit, NotShopifyError } from "@/lib/pipeline";
 import { MissingApiKeyError } from "@/lib/llm/client";
 
-// LLM calls + several fetches; needs the Node runtime and a generous budget.
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;

@@ -12,7 +12,6 @@ export function looksLikeShopify(html: string): boolean {
   return SHOPIFY_MARKERS.some((m) => h.includes(m));
 }
 
-// Try og:site_name, then <title>, then fall back to the host.
 export function storeNameFromHtml(html: string, fallbackHost: string): string {
   const ogSite = html.match(
     /<meta[^>]+property=["']og:site_name["'][^>]+content=["']([^"']+)["']/i,
@@ -21,7 +20,6 @@ export function storeNameFromHtml(html: string, fallbackHost: string): string {
 
   const title = html.match(/<title[^>]*>([^<]+)<\/title>/i);
   if (title?.[1]) {
-    // Titles are often "Brand — tagline" or "Brand | tagline"; keep the brand.
     const raw = decodeEntities(title[1].trim());
     return raw.split(/[|–—\-–—]/)[0].trim() || raw;
   }

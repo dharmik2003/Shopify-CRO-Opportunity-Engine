@@ -1,6 +1,3 @@
-// Generates the opportunity list. The model proposes and rates them; the
-// ranking happens in lib/analysis/score.ts.
-
 import type { Opportunity, SignalSet, StoreEvidence } from "../types";
 import { rankOpportunities } from "../analysis/score";
 import { generateStructured, normalizeArea } from "./client";

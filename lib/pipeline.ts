@@ -1,5 +1,3 @@
-// Runs the full audit. Kept out of the route so the flow is easy to follow.
-
 import { ingestStore } from "./shopify/ingest";
 import { computeSignals } from "./analysis/signals";
 import { generateOpportunities } from "./llm/audit";
@@ -26,7 +24,6 @@ export async function runAudit({
   url,
   competitorUrl,
 }: RunAuditInput): Promise<AuditResult> {
-  // Ingest the primary store (and competitor, if provided) in parallel.
   const [primaryEvidence, competitorEvidence] = await Promise.all([
     ingestStore(url),
     competitorUrl ? ingestStore(competitorUrl) : Promise.resolve(null),
@@ -40,7 +37,6 @@ export async function runAudit({
 
   const primarySignals = computeSignals(primaryEvidence);
 
-  // The competitor is usable only if it's a Shopify store we could read.
   const competitorUsable =
     competitorEvidence &&
     (competitorEvidence.isShopify || competitorEvidence.products.length > 0);
@@ -48,7 +44,6 @@ export async function runAudit({
     ? computeSignals(competitorEvidence!)
     : null;
 
-  // Opportunities and the competitor comparison are independent, so run both at once.
   const [opportunities, competitor] = await Promise.all([
     generateOpportunities(primaryEvidence, primarySignals),
     competitorUsable && competitorSignals
@@ -59,7 +54,6 @@ export async function runAudit({
       : Promise.resolve<CompetitorComparison | null>(null),
   ]);
 
-  // Experiment briefs for the highest-priority opportunities.
   const experiments = await generateExperimentBriefs(
     opportunities.slice(0, EXPERIMENT_TOP_N),
   );

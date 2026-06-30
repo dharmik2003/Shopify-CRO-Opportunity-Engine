@@ -13,8 +13,6 @@ import type {
   StoreEvidence,
 } from "../lib/types";
 
-// --- scoring ---------------------------------------------------------------
-
 describe("priorityScore", () => {
   it("gives the max score to high impact/confidence + low effort", () => {
     expect(priorityScore(5, 5, 1)).toBe(100);
@@ -50,8 +48,6 @@ describe("rankOpportunities", () => {
   });
 });
 
-// --- signals ---------------------------------------------------------------
-
 describe("computeSignals", () => {
   const evidence = makeEvidence();
   const { signals } = computeSignals(evidence);
@@ -84,8 +80,6 @@ describe("computeSignals", () => {
     expect(reviews.severity).toBe("critical");
   });
 });
-
-// --- fixtures --------------------------------------------------------------
 
 function base(overrides: Partial<RawOpportunity>): RawOpportunity {
   return {
@@ -124,8 +118,8 @@ function makeEvidence(): StoreEvidence {
     id: 1,
     handle: "a",
     title: "A",
-    body_html: "", // thin description
-    images: [{ src: "x" }], // single image
+    body_html: "",
+    images: [{ src: "x" }],
     tags: [],
     variants: [
       {
@@ -133,7 +127,7 @@ function makeEvidence(): StoreEvidence {
         title: "Default",
         price: "10.00",
         compare_at_price: null,
-        available: false, // out of stock
+        available: false,
         sku: "A1",
       },
     ],
@@ -142,16 +136,16 @@ function makeEvidence(): StoreEvidence {
     id: 2,
     handle: "b",
     title: "B",
-    body_html: "x".repeat(300), // healthy description
-    images: [{ src: "y" }, { src: "z" }], // two images
+    body_html: "x".repeat(300),
+    images: [{ src: "y" }, { src: "z" }],
     tags: ["sale"],
-    created_at: "2010-01-01T00:00:00Z", // old
+    created_at: "2010-01-01T00:00:00Z",
     variants: [
       {
         id: 21,
         title: "Default",
         price: "10.00",
-        compare_at_price: "20.00", // on sale
+        compare_at_price: "20.00",
         available: true,
         sku: "B1",
       },
@@ -166,9 +160,7 @@ function makeEvidence(): StoreEvidence {
     productSampleSize: 2,
     productTotalKnown: 2,
     products: [productA, productB],
-    collections: [
-      { id: 1, handle: "all", title: "All", products_count: 2 },
-    ],
+    collections: [{ id: 1, handle: "all", title: "All", products_count: 2 }],
     homepage: {
       url: "https://example.com",
       ok: true,
@@ -179,7 +171,7 @@ function makeEvidence(): StoreEvidence {
       url: "https://example.com/products/a",
       ok: true,
       status: 200,
-      html: "<html>add to cart</html>", // no review widget markers
+      html: "<html>add to cart</html>",
     },
     cart: {
       url: "https://example.com/cart",

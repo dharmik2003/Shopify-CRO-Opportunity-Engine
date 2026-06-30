@@ -1,7 +1,3 @@
-// Wrapper around Mistral's chat.parse for schema-validated output. If the SDK
-// doesn't hand back a parsed object we validate the raw content ourselves, and
-// we retry once.
-
 import { Mistral } from "@mistralai/mistralai";
 import type { z } from "zod";
 import { CRO_AREAS, type CroArea } from "../types";
@@ -25,7 +21,6 @@ function getClient(): Mistral {
   return new Mistral({ apiKey });
 }
 
-// Pull a JSON object/array out of a possibly fenced response.
 function extractJson(content: string): string {
   const fenced = content.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fenced?.[1]) return fenced[1].trim();
@@ -42,9 +37,6 @@ interface GenerateOptions {
   temperature?: number;
 }
 
-// Run a structured request and return the validated object. Throws
-// MissingApiKeyError without a key, or a generic Error if the model never
-// returns schema-valid output.
 export async function generateStructured<S extends z.ZodTypeAny>(
   schema: S,
   { system, user, maxTokens = 4000, temperature = 0.2 }: GenerateOptions,
@@ -68,10 +60,8 @@ export async function generateStructured<S extends z.ZodTypeAny>(
       });
       const message = res.choices?.[0]?.message;
 
-      // The SDK already validated against the schema in the happy path.
       if (message?.parsed) return message.parsed as z.infer<S>;
 
-      // Otherwise validate the raw content ourselves.
       const content =
         typeof message?.content === "string" ? message.content : "";
       if (content) {
@@ -93,7 +83,6 @@ export async function generateStructured<S extends z.ZodTypeAny>(
   );
 }
 
-// Map a free-form area string onto a known CroArea.
 export function normalizeArea(raw: string): CroArea {
   const s = raw.toLowerCase();
   if (s.includes("pdp") || s.includes("product page") || s.includes("detail"))
@@ -108,8 +97,5 @@ export function normalizeArea(raw: string): CroArea {
   )
     return "merchandising";
   if (s.includes("catalog") || s.includes("product")) return "catalog";
-  // Default to a known area if it exactly matches, else merchandising.
-  return (CRO_AREAS as string[]).includes(s)
-    ? (s as CroArea)
-    : "merchandising";
+  return (CRO_AREAS as string[]).includes(s) ? (s as CroArea) : "merchandising";
 }
